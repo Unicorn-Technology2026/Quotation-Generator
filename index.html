@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unicorn Technology — Quotation Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============ TOAST CONTAINER ============ -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">UT</div>
+        <div class="brand-text">
+          <span class="brand-name">Unicorn Technology</span>
+          <span class="brand-sub">Quotation Generator</span>
+        </div>
+      </div>
+
+      <div class="header-mid">
+        <span class="quote-badge" id="headerQuoteNumber">QT-2026-001</span>
+        <button class="sync-badge" id="btnMyQuotations" type="button" title="View saved quotations">
+          <svg viewBox="0 0 24 24" class="icon" style="width:13px;height:13px;">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          My Quotations
+        </button>
+        <button class="sync-badge" id="btnCloudSync" type="button" title="Cloud sync settings">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">Not connected</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btnNewQuotation" type="button">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          New Quotation
+        </button>
+        <button class="btn btn-ghost" id="btnSaveDraft" type="button">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+            <path d="M17 21v-8H7v8M7 3v5h8" />
+          </svg>
+          Save Draft
+        </button>
+        <button class="btn btn-ghost" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 14h12v8H6z" />
+          </svg>
+          Print
+        </button>
+        <button class="btn btn-success" id="btnSubmitQuotation" type="button">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          Submit
+        </button>
+        <button class="btn btn-primary" id="btnDownloadPdf" type="button">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          Download PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ STAT STRIP ============ -->
+  <section class="stat-strip no-print">
+    <div class="stat-card">
+      <span class="stat-label">Total Quotations</span>
+      <span class="stat-value" id="statTotal">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Draft Quotations</span>
+      <span class="stat-value" id="statDrafts">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Last Quotation</span>
+      <span class="stat-value stat-value--sm" id="statLast">—</span>
+    </div>
+    <div class="stat-card stat-card--accent">
+      <span class="stat-label">Current Quotation</span>
+      <span class="stat-value stat-value--sm" id="statCurrent">UT-2026-001</span>
+    </div>
+  </section>
+
+  <!-- ============ MAIN LAYOUT ============ -->
+  <main class="app-main">
+
+    <!-- ==================== FORM COLUMN ==================== -->
+    <section class="form-column no-print">
+
+      <form id="quotationForm" novalidate>
+
+        <!-- ---- Company Information ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Company Information</h2>
+            <span class="card-eyebrow">01</span>
+          </div>
+          <div class="card-body grid-2">
+            <div class="field">
+              <label for="companyName">Company Name <span class="req">*</span></label>
+              <input type="text" id="companyName" value="Unicorn Technology" required>
+            </div>
+            <div class="field">
+              <label for="companyGst">GST Number</label>
+              <input type="text" id="companyGst" placeholder="27ABCDE1234F1Z5">
+            </div>
+            <div class="field field-full">
+              <label for="companyAddress">Company Address</label>
+              <input type="text" id="companyAddress" value="Office 402, Skyline Tower, Wardha Road">
+            </div>
+            <div class="field">
+              <label for="companyCity">City</label>
+              <input type="text" id="companyCity" value="Nagpur">
+            </div>
+            <div class="field">
+              <label for="companyState">State</label>
+              <input type="text" id="companyState" value="Maharashtra">
+            </div>
+            <div class="field">
+              <label for="companyPin">PIN Code</label>
+              <input type="text" id="companyPin" value="440001" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="companyPhone">Phone</label>
+              <input type="text" id="companyPhone" value="+91 98765 00000">
+            </div>
+            <div class="field">
+              <label for="companyEmail">Email</label>
+              <input type="email" id="companyEmail" value="info@unicorntechnology.com">
+            </div>
+            <div class="field">
+              <label for="companyWebsite">Website</label>
+              <input type="text" id="companyWebsite" value="www.unicorntechnology.com">
+            </div>
+            <p class="field-hint field-full">Saved automatically — this information will be remembered and pre-filled
+              next time, and you can edit it anytime.</p>
+            <div class="field field-full">
+              <label for="companyLogoUpload">Company Logo</label>
+              <div class="upload-row">
+                <div class="upload-preview" id="companyLogoPreview">
+                  <img src="assets/logo.png" alt="Company logo" id="companyLogoImg">
+                </div>
+                <label class="upload-btn" for="companyLogoUpload">
+                  Upload Logo
+                  <input type="file" id="companyLogoUpload" accept="image/*" hidden>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Client Information ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Client Information</h2>
+            <span class="card-eyebrow">02</span>
+          </div>
+          <div class="card-body grid-2">
+            <div class="field">
+              <label for="clientName">Client Name <span class="req">*</span></label>
+              <input type="text" id="clientName" placeholder="Rahul Sharma" required>
+              <span class="error-msg" id="err-clientName"></span>
+            </div>
+            <div class="field">
+              <label for="clientCompany">Company Name <span class="req">*</span></label>
+              <input type="text" id="clientCompany" placeholder="ABC Enterprises" required>
+              <span class="error-msg" id="err-clientCompany"></span>
+            </div>
+            <div class="field">
+              <label for="clientEmail">Email</label>
+              <input type="email" id="clientEmail" placeholder="rahul@example.com">
+            </div>
+            <div class="field">
+              <label for="clientPhone">Phone</label>
+              <input type="text" id="clientPhone" placeholder="+91 98765 43210">
+            </div>
+            <div class="field field-full">
+              <label for="clientAddress">Address</label>
+              <input type="text" id="clientAddress" placeholder="Street, Area">
+            </div>
+            <div class="field">
+              <label for="clientCity">City</label>
+              <input type="text" id="clientCity" placeholder="Pune">
+            </div>
+            <div class="field">
+              <label for="clientState">State</label>
+              <input type="text" id="clientState" placeholder="Maharashtra">
+            </div>
+            <div class="field">
+              <label for="clientPin">PIN Code</label>
+              <input type="text" id="clientPin" placeholder="411001" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="clientGst">GST Number</label>
+              <input type="text" id="clientGst" placeholder="Optional">
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Quotation Details ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Quotation Details</h2>
+            <span class="card-eyebrow">03</span>
+          </div>
+          <div class="card-body grid-2">
+            <div class="field">
+              <label for="quoteNumber">Quotation Number</label>
+              <input type="text" id="quoteNumber" readonly>
+            </div>
+            <div class="field">
+              <label for="quoteDate">Quotation Date <span class="req">*</span></label>
+              <input type="date" id="quoteDate" required>
+            </div>
+            <div class="field">
+              <label for="quoteValidUntil">Valid Until</label>
+              <input type="date" id="quoteValidUntil">
+            </div>
+            <div class="field">
+              <label for="quoteCurrency">Currency</label>
+              <select id="quoteCurrency">
+                <option value="INR" selected>INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="projectName">Project Name</label>
+              <input type="text" id="projectName" placeholder="Corporate Website Development">
+            </div>
+            <div class="field">
+              <label for="paymentTerms">Payment Terms</label>
+              <input type="text" id="paymentTerms" value="50% advance, 50% on delivery">
+            </div>
+            <div class="field">
+              <label for="deliveryTimeline">Delivery Timeline</label>
+              <input type="text" id="deliveryTimeline" value="4–6 weeks">
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Services / Pricing ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Services &amp; Pricing</h2>
+            <span class="card-eyebrow">04</span>
+          </div>
+          <div class="card-body">
+            <div class="table-scroll">
+              <table class="items-table" id="itemsTable">
+                <thead>
+                  <tr>
+                    <th class="col-num">#</th>
+                    <th class="col-service">Service / Product</th>
+                    <th class="col-desc">Description</th>
+                    <th class="col-qty">Qty</th>
+                    <th class="col-price">Unit Price</th>
+                    <th class="col-discount">Discount</th>
+                    <th class="col-total">Total</th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="itemsTableBody"><!-- rows injected by JS --></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-add" id="btnAddItem">
+              <svg viewBox="0 0 24 24" class="icon">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add Item
+            </button>
+          </div>
+        </div>
+
+        <!-- ---- Additional Charges ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Additional Charges</h2>
+            <span class="card-eyebrow">05</span>
+          </div>
+          <div class="card-body">
+            <div class="table-scroll">
+              <table class="charges-table" id="chargesTable">
+                <thead>
+                  <tr>
+                    <th class="col-charge-name">Charge Name</th>
+                    <th class="col-charge-amount">Amount</th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="chargesTableBody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-add" id="btnAddCharge">
+              <svg viewBox="0 0 24 24" class="icon">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add Charge
+            </button>
+          </div>
+        </div>
+
+        <!-- ---- Terms & Conditions ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Terms &amp; Conditions</h2>
+            <span class="card-eyebrow">06</span>
+          </div>
+          <div class="card-body">
+            <div class="field field-full">
+              <textarea id="termsText" rows="8">1. This quotation is valid for 30 days from the quotation date.
+2. 50% advance payment is required to start the project.
+3. Remaining payment will be collected upon project completion.
+4. Any additional requirements outside the agreed scope will be charged separately.
+5. Domain and hosting charges are not included unless specifically mentioned.
+6. Project timeline depends on timely approval and content submission from the client.
+7. Taxes will be applicable as per government regulations.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Notes ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Notes</h2>
+            <span class="card-eyebrow">07</span>
+          </div>
+          <div class="card-body">
+            <div class="field field-full">
+              <textarea id="notesText" rows="3">Thank you for considering Unicorn Technology for your project.
+We look forward to working with you.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Payment Information ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Payment Information</h2>
+            <span class="card-eyebrow">08</span>
+          </div>
+          <div class="card-body">
+            <div class="field field-full">
+              <label for="qrUpload">Payment QR Code</label>
+              <div class="upload-row">
+                <div class="upload-preview upload-preview--qr" id="qrPreview">
+                  <span class="upload-placeholder">QR</span>
+                </div>
+                <label class="upload-btn" for="qrUpload">
+                  Upload QR
+                  <input type="file" id="qrUpload" accept="image/*" hidden>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Signature ---- -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Authorized Signature</h2>
+            <span class="card-eyebrow">09</span>
+          </div>
+          <div class="card-body grid-2">
+            <div class="field">
+              <label for="signatoryName">Authorized Person Name</label>
+              <input type="text" id="signatoryName" value="Aditya Verma">
+            </div>
+            <div class="field">
+              <label for="signatoryDesignation">Designation</label>
+              <input type="text" id="signatoryDesignation" value="Director">
+            </div>
+            <div class="field field-full">
+              <label for="signatureUpload">Signature Image</label>
+              <div class="upload-row">
+                <div class="upload-preview upload-preview--sig" id="signaturePreview">
+                  <img src="assets/signature.png" alt="Signature" id="signatureImg">
+                </div>
+                <label class="upload-btn" for="signatureUpload">
+                  Upload Signature
+                  <input type="file" id="signatureUpload" accept="image/*" hidden>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ==================== PREVIEW COLUMN ==================== -->
+    <section class="preview-column">
+      <div class="preview-sticky">
+        <div class="preview-toolbar no-print">
+          <span class="preview-toolbar-label">Live Preview</span>
+          <span class="preview-toolbar-dot"></span>
+        </div>
+
+        <div class="quotation-sheet" id="quotationSheet">
+
+          <div class="qs-header">
+            <div class="qs-brand">
+              <img src="assets/logo.png" alt="logo" id="previewLogo" class="qs-logo">
+              <div>
+                <div class="qs-company-name" id="pvCompanyName">Unicorn Technology</div>
+                <div class="qs-company-tag">Website &amp; App Development</div>
+              </div>
+            </div>
+            <div class="qs-doc-title">QUOTATION</div>
+          </div>
+
+          <div class="qs-company-meta" id="pvCompanyMeta">
+            Nagpur, Maharashtra, India · +91 98765 00000 · info@unicorntechnology.com
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div class="qs-meta-grid">
+            <div>
+              <div class="qs-meta-label">Quotation No.</div>
+              <div class="qs-meta-value" id="pvQuoteNumber">UT-2026-001</div>
+            </div>
+            <div>
+              <div class="qs-meta-label">Date</div>
+              <div class="qs-meta-value" id="pvQuoteDate">—</div>
+            </div>
+            <div>
+              <div class="qs-meta-label">Valid Until</div>
+              <div class="qs-meta-value" id="pvValidUntil">—</div>
+            </div>
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div class="qs-two-col">
+            <div>
+              <div class="qs-section-label">Bill To</div>
+              <div class="qs-bill-to" id="pvBillTo">
+                <div class="qs-empty">Add client details to see them here.</div>
+              </div>
+            </div>
+            <div>
+              <div class="qs-section-label">Project</div>
+              <div class="qs-project" id="pvProject">—</div>
+              <div class="qs-section-label qs-mt">Payment Terms</div>
+              <div class="qs-project" id="pvPaymentTerms">—</div>
+            </div>
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div class="qs-section-label">Services</div>
+          <div class="qs-table-wrap">
+            <table class="qs-items-table" id="pvItemsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Service</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="pvItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="qs-summary">
+            <div class="qs-summary-row">
+              <span>Subtotal</span><span id="pvSubtotal">₹0</span>
+            </div>
+            <div class="qs-summary-row" id="pvDiscountRow">
+              <span>Total Discount</span><span id="pvDiscount">−₹0</span>
+            </div>
+            <div class="qs-summary-row" id="pvChargesRow" style="display:none">
+              <span>Additional Charges</span><span id="pvCharges">₹0</span>
+            </div>
+            <div class="qs-summary-divider"></div>
+            <div class="qs-summary-row qs-grand-total">
+              <span>Grand Total</span><span id="pvGrandTotal">₹0</span>
+            </div>
+          </div>
+
+          <div class="qs-words">
+            <span class="qs-section-label">Amount in Words</span>
+            <div id="pvAmountWords">Rupees Zero Only</div>
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div id="pvPaymentInfoBlock">
+            <div id="pvQrBlock" style="display:none">
+              <div class="qs-section-label">Scan to Pay</div>
+              <img id="pvQrImg" class="qs-qr" alt="Payment QR">
+            </div>
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div class="qs-section-label">Terms &amp; Conditions</div>
+          <div class="qs-terms" id="pvTerms"></div>
+
+          <div class="qs-notes" id="pvNotesBlock">
+            <div class="qs-section-label">Notes</div>
+            <div id="pvNotes"></div>
+          </div>
+
+          <div class="qs-divider"></div>
+
+          <div class="qs-signature">
+            <div class="qs-sig-image-wrap">
+              <img id="pvSignatureImg" src="assets/signature.png" alt="signature" class="qs-sig-image">
+            </div>
+            <div class="qs-sig-line"></div>
+            <div class="qs-sig-name" id="pvSignatoryName">Aditya Verma</div>
+            <div class="qs-sig-role" id="pvSignatoryRole">Director · Unicorn Technology</div>
+          </div>
+
+          <div class="qs-footer">
+            Generated with Unicorn Technology Quotation Generator
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ MY QUOTATIONS MODAL ============ -->
+  <div class="modal-overlay no-print" id="quotationsModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quotationsModalTitle">
+      <div class="modal-header">
+        <h3 id="quotationsModalTitle">My Quotations</h3>
+        <button type="button" class="modal-close" id="btnCloseQuotationsModal" aria-label="Close">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Click any quotation to load it back into the form and preview.</p>
+        <div class="quote-list" id="quotationsList">
+          <div class="qs-empty" style="padding:14px 2px;">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CLOUD SYNC (SUPABASE) SETTINGS MODAL ============ -->
+  <div class="modal-overlay no-print" id="syncModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-header">
+        <h3 id="syncModalTitle">Cloud Sync — Supabase</h3>
+        <button type="button" class="modal-close" id="btnCloseSyncModal" aria-label="Close">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Connect your Supabase project so every quotation and your company profile are saved to the cloud —
+          not just this browser. Data still saves locally if you skip this.
+        </p>
+        <div class="field">
+          <label for="supabaseUrlInput">Project URL</label>
+          <input type="text" id="supabaseUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co">
+        </div>
+        <div class="field">
+          <label for="supabaseKeyInput">Anon / Public API Key</label>
+          <input type="text" id="supabaseKeyInput" placeholder="eyJhbGciOi...">
+        </div>
+        <div class="modal-status" id="syncModalStatus"></div>
+
+        <details class="modal-sql">
+          <summary>First time? Run this SQL in your Supabase project</summary>
+          <pre id="syncSetupSql">create table if not exists company_profile (
+  id int primary key default 1,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz default now()
+);
+
+create table if not exists quotations (
+  id uuid primary key default gen_random_uuid(),
+  quote_number text unique not null,
+  client_name text,
+  grand_total numeric,
+  data jsonb not null,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+alter table company_profile enable row level security;
+alter table quotations enable row level security;
+
+create policy "allow anon all - company_profile" on company_profile
+  for all using (true) with check (true);
+
+create policy "allow anon all - quotations" on quotations
+  for all using (true) with check (true);</pre>
+        </details>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnDisconnectSync">Disconnect</button>
+          <button type="button" class="btn btn-primary" id="btnSaveSyncSettings">Connect &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CDN LIBRARIES (PDF GENERATION + CLOUD SYNC) ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
